@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import markets, weather
+from routers import markets, weather, paper_trading
 
 app = FastAPI(
     title="MarketScope API",
@@ -18,6 +18,7 @@ app.add_middleware(
 
 app.include_router(markets.router, prefix="/api")
 app.include_router(weather.router, prefix="/api")
+app.include_router(paper_trading.router, prefix="/api")
 
 
 @app.get("/")
